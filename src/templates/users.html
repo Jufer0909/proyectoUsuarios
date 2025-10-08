@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href={{url_for('static', path='/styles.css')}}>
+</head>
+<body>
+    <table border="0" width="800" class="table">
+        <main>
+            <tr>
+                <td align="right">
+                    <div style="position: relative; left: -60px;">
+                        <a href="/utilities/loginForm" class="link">Salir</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td align="center">
+                    <h1 class="h1">USUARIOS</h1>
+                </td>
+            </tr>
+            <tr style="line-height: 40px;">
+                <td align="center" >
+                    <form method="GET" action="/users/filters">
+                        Nombre de usuario:
+                        <input type="text" class="input-text" name="userName" value={{userName}} >
+                        &nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="submit" class="input-submit" value="Buscar" >
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td align="center">
+                    <table border="0" width="900" class="table-zebra">
+
+                            <thead>
+                                <tr style="line-height: 10px;">
+                                    <td width="350">
+                                        <p class="tituloColumna">Nombre</p>
+                                    </td>
+                                    <td width="350">
+                                        <p class="tituloColumna">Email</p>
+                                    </td>
+                                    <td width="150">
+                                        <p class="tituloColumna">Roles</p>
+                                    </td>
+                                    <td width="150">
+                                        <p class="tituloColumna">Modificar</p>
+                                    </td>
+                                    <td width="150">
+                                        <p class="tituloColumna">Eliminar</p>
+                                    </td>                                
+                                </tr>
+                            </thead>
+
+
+
+
+
+                            {%for user in userList%}
+                            <tr style="line-height: 3px;">
+                                <td width="200">
+                                    <p class="nombreColumna">{{ user.name }}</p>
+                                </td>
+                                <td width="200">
+                                    <p class="nombreColumna">{{ user.email }}</p>
+                                </td>
+
+                                <td width="100" align="center">
+                                    <a class="" href="/roles/rolesUser?userId={{user.id}}" class="nombreColumna">Roles</a>
+                                </td>
+
+                                <td width="100" align="center">
+                                    <a class="" href="/users/updateForm?userId={{user.id}}" class="nombreColumna">Modificar</a>
+                                </td>
+
+                                <td width="100" align="center">
+                                    <a class="" href="/users/delete?userId={{user.id}}&userName={{userName}}&page={{page}}&size={{size}}" class="nombreColumna">Eliminar</a>
+                                </td>
+                            </tr>
+                            {%endfor%}
+                        
+                    </table>
+                </td>
+            </tr>
+            <tr>     
+                <td align="center"> 
+                    <div class="pagination">
+                        {% for p in range(1, pages + 1) %}
+                            {% if p == page %}
+                                <a href="?page={{p}}&size={{size}}&userName={{userName}}&userId={{0}}" class="active">{{p}}</a>
+                            {% else %}
+                                <a href="?page={{p}}&size={{size}}&userName={{userName}}&userId={{0}}">{{p}}</a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </td>
+            </tr>
+            <tr align="center" style="line-height: 70px;">
+                <td align="center" >
+
+                    <table border="0" width="900" class="table">
+                        <tr>
+
+                            <td align="center">
+                                <form method="GET" action="/users/universidades">
+                                    <input type="submit" class="input-submit" value="Universidades">
+                                </form>
+                            </td>
+
+                            <td align="center">
+                                <form method="GET" action="/users/trm">
+                                    <input type="submit" class="input-submit" value="Ver TRM">
+                                </form>
+                            </td>
+
+                            <td align="center">
+                                <form method="POST" action="/users/addForm">
+                                    <input type="submit" class="input-submit" value="Nuevo Usuario">
+                                </form>
+                            </td>
+
+                        </tr>
+                    </table>
+
+                </td>
+            </tr>
+        </main>
+    </table>
+</body>
+</html>

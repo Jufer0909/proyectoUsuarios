@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href={{url_for('static', path='/styles.css')}}
+</head>
+<body>
+    <table border="0" width="800" align="center" class="table">
+        <form method="POST" action="/users/updateUser">
+            <input type="hidden" name="userId" value={{userId}}>
+        <main>
+            <tr>
+                <td align="right" colspan="2">
+                    <div style="position: relative; left: -60px;">
+                        <a href="/utilities/loginForm" class="link">Salir</a>
+                    </div>
+                </td>
+            </tr>
+            {%for msj in mensaje%}
+            <tr>
+                <td align="left" colspan="2">
+                    <div class="message">{{msj}}</div>
+                </td>
+            </tr>
+            {%endfor%}
+            <tr>
+                <td align="center" colspan="2">
+                    <h1>ACTUALIZAR USUARIO</h1>
+                </td>
+            </tr>
+            <tr>
+                <td align="right" width="350">
+                    Nombre de usuario:
+                </td>
+                <td align="center">
+                    <input type="text" class="input-text" name="userName" value="{{name}}">
+                </td>
+            </tr>
+            <tr>
+                <td align="right" width="350">
+                    Correo electronico:
+                </td>
+                <td align="center">
+                    <input type="text" class="input-text" name="email" value="{{email}}">
+                </td>
+            </tr>
+            <tr>
+                <td align="right" width="350">
+                    Password:
+                </td>
+                <td align="center">
+                    <input type="text" class="input-text" name="password" value="{{password}}">
+                </td>
+            </tr>
+            <tr align="center" style="line-height: 100px;">
+
+                <td align="center" colspan="2">
+                    <table width="800" border="0">
+                        <td align="center">
+                            <a href="/users">
+                                <input type="button" class="input-submit" value="Regresar" >
+                            </a>
+                        </td>
+                        <td align="center">
+                            <input type="submit" class="input-submit" value="Actualizar" >
+                        </td>
+                    </table>
+                </td>
+        </form>                    
+            </tr>
+        </main>
+        
+    </table>
+</body>
+</html>

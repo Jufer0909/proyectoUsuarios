@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href={{url_for('static', path='/styles.css')}}
+</head>
+<body>
+    <main>
+        <table border="0" width="800" align="center" class="table">
+            
+                <form method="POST" action="/utilities/login">
+                    <tr style="line-height: 85px;">
+                        <td align="left" colspan="2">
+                            <div>&nbsp;</div>
+                        </td>
+                    </tr>
+                    {%for msj in mensaje%}
+                        <tr>
+                            <td align="left" colspan="2">
+                                <div class="message">{{msj}}</div>
+                            </td>
+                        </tr>
+                    {%endfor%}
+                    <tr>
+                        <td align="center" colspan="2">
+                            <h1 class="h1">AUTENTICACIÓN</h1>
+                        </td>
+                    </tr>
+                    <tr style="line-height: 50px;">
+                        <td align="right" width="350">
+                            Nombre de usuario:
+                        </td>
+                        <td align="center">
+                            <input type="text" class="input-text" name="userName" value="{{name}}">
+                        </td>
+                    </tr>
+                    <tr style="line-height: 50px;">
+                        <td align="right" width="350">
+                            Contraseña:
+                        </td>
+                        <td align="center">
+                            <input type="text" class="input-text" name="contrasena" value="{{contrasena}}">
+                        </td>
+                    </tr>
+                
+                    <tr align="center" style="line-height: 100px;">
+                        <td align="center" colspan="2">
+                            <input type="submit" class="input-submit" value="Ingresar">
+                        </td>
+                    </tr> 
+
+
+
+                                
+                                    
+                                
+
+
+
+
+            </form>
+        </table>
+    </main>
+</body>
+</html>

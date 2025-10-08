@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href={{url_for('static', path='/styles.css')}}>
+</head>
+<body>
+    <table border="0" width="800" class="table">
+        <form method="post" action="/roles/addRolesUser">
+            <input type="hidden" name="userId" value={{userId}}>
+            <main>
+                <tr>
+                    <td align="right">
+                        <div style="position: relative; left: -60px;">
+                            <a href="/utilities/loginForm" class="link">Salir</a>
+                        </div>
+                    </td>
+                </tr>
+                {%for msj in mensaje%}
+                <tr>
+                    <td align="left" colspan="2">
+                        <div class="message">{{msj}}</div>
+                    </td>
+                </tr>
+                {%endfor%}
+                <tr>
+                    <td align="center">
+                        <h1 class="h1">ROLES DEL USUARIO</h1>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">
+                        <table border="0" width="900" class="table-zebra">
+
+                            <thead>
+                                <tr style="line-height: 10px;">
+                                    <td width="350">
+                                        <p class="tituloColumna">Nombre</p>
+                                    </td>
+                                    <td width="150">
+                                        <p class="tituloColumna">Rol Asignado</p> 
+                                    </td>                                
+                                </tr>
+                            </thead>
+
+                            {%for rol in rolesUser%}
+                            <tr style="line-height: 3px;">
+                                <td width="200">
+                                    <p class="nombreColumna">{{ rol[0] }}</p>
+                                </td>
+                                <td width="100" align="center">
+                                    <input type="checkbox" name="{{ 'rol' ~ rol[1] }}"  value="valorCheckbox" {{ rol[2] }} >
+                                    
+                                </td>
+                            </tr>
+                            {%endfor%}
+                            
+                        </table>
+                    </td>
+                </tr>
+                <tr align="center" style="line-height: 70px;">
+                    <td align="center" >
+
+                        <table border="0" width="900" class="table">
+                            <tr>
+                                <td align="center">
+                                    <a href="/users">
+                                        <input type="button" class="input-submit" value="Regresar" >
+                                    </a>
+                                </td>
+                                <td align="center">
+
+
+                                    
+                                        
+                                        <input type="submit" class="input-submit" value="Guardar">
+                                    
+
+
+
+                                </td>
+
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+            </main>
+        </form>
+    </table>
+</body>
+</html>

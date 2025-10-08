@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TRM - Banco de la República</title>
+    <link rel="stylesheet" href={{url_for('static', path='/styles.css')}}>
+</head>
+<body>
+    <table width="800">
+        <tr>
+            <td align="right">
+                <div style="position: relative; left: -60px;">
+                    <a href="/utilities/loginForm" class="link">Salir</a>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td align="center">
+               <h1 class="h1">Últimas 10 TRM - Banco de la República</h1>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table class="table-zebra" width="700">
+                    <thead>
+                        <tr>
+                            <td>
+                                <p class="tituloColumna">Fecha</p>
+                            </td>
+                            <td>
+                                <p class="tituloColumna">Valor (COP)</p>
+                            </td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                <td align="center">{{ row.get("vigenciadesde") }}</td>
+                                <td align="center">${{ "%.2f"|format(row.get("valor") | float) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr style="line-height: 70px;">
+            <td align="center" colspan="2">
+                    <a href="/users">
+                        <input type="button" class="input-submit" value="Regresar" >
+                    </a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
